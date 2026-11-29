@@ -456,7 +456,7 @@ body[data-filter="overseas"] .home{display:none}
     var h='<b>'+esc(t.s)+'</b><div class="tp-meta">'+esc(t.d)+' · '+esc(t.r)+' · '+esc(t.k)+'</div><ul>';
     t.v.slice(0,6).forEach(function(v){h+='<li>'+esc(v[0])+'</li>';});
     if(t.v.length>6)h+='<li>…还有 '+(t.v.length-6)+' 段</li>';
-    h+='</ul><div class="tp-meta" style="margin-top:7px">点一下，去 B 站看那一期</div>';
+    h+='</ul>';
     tooltip.innerHTML=h;tooltip.classList.add('show');moveTip(ev);
   }
   function moveTip(ev){

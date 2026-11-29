@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>超Carry的柴西 · 人生清单</title>
+<meta name="description" content="一份跟着她走过七年的旅行清单：从 2019 到 2026，100 个到过的地方，按年份与地点排好。">
+<style>
+:root{
+  --paper:#FBF8F2; --paper2:#FFFDF9; --ink:#282724; --muted:#6E6A61; --faint:#A7A296;
+  --c1:#4E7FA8; --c1l:#E7F0F8; --c2:#2E9C93; --c2l:#E2F4F1; --c3:#3E8E5A; --c3l:#E4F2E8;
+  --c4:#D85A30; --c4l:#FAECE7; --c5:#7260A8; --c5l:#EEE9F8;
+  --rainbow:linear-gradient(90deg,#5B7FB8 0%,#3F9C9A 18%,#7A6FB0 33%,#3E8E5A 48%,#C08A3C 62%,#D85A30 76%,#B0538E 88%,#4A8FB5 100%);
+  --line:rgba(40,39,36,.12); --line2:rgba(40,39,36,.06);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Consolas,"Liberation Mono",monospace;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.75;overflow-x:hidden}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:#F0D5C2;color:#7A3B1D}
+
+/* 顶部进度 / 导航 */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--rainbow);z-index:100;transition:width .1s linear}
+.nav{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:24px;padding:13px clamp(20px,4vw,56px);
+  background:rgba(251,248,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+.brand b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.brand span{font:10px var(--mono);color:var(--faint);letter-spacing:.06em}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1.5px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a.on{color:var(--ink);border-bottom-color:var(--c4)}
+
+/* 通用 */
+main{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+section{position:relative}
+.eyebrow{font:11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.section-head h2{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.04em;font-weight:600;margin:10px 0 0}
+.section-head p{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:640px}
+
+/* ---------- 首屏 ---------- */
+.hero{min-height:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:52px 0 44px;
+  background-image:
+    radial-gradient(ellipse 520px 340px at 92% 4%,rgba(91,127,184,.13),transparent 72%),
+    radial-gradient(ellipse 480px 300px at 78% 88%,rgba(216,90,48,.12),transparent 74%),
+    radial-gradient(ellipse 420px 280px at 4% 78%,rgba(62,142,90,.10),transparent 72%),
+    radial-gradient(circle,rgba(40,39,36,.055) 1px,transparent 1px);
+  background-size:auto,auto,auto,26px 26px}
+.hero-copy{position:relative;z-index:2}
+.hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-top .tag{font:10px/1 var(--mono);letter-spacing:.14em;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted)}
+.hero h1{font-size:clamp(60px,9.5vw,132px);line-height:1;letter-spacing:-.07em;font-weight:600;margin:24px 0 0}
+.hero h1 em{font-style:normal;color:var(--c4);background:linear-gradient(100deg,#5B7FB8,#3E8E5A 34%,#D85A30 66%,#B0538E);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .by{font:14px var(--mono);color:var(--c3);letter-spacing:.14em;margin-top:10px}
+.hero-sub{font-size:clamp(17px,2vw,21px);line-height:1.95;color:var(--muted);margin:28px 0 0;max-width:560px}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:38px;max-width:600px}
+.meter:nth-child(1){--m:var(--c1);--ml:var(--c1l)}
+.meter:nth-child(2){--m:var(--c2);--ml:var(--c2l)}
+.meter:nth-child(3){--m:var(--c3);--ml:var(--c3l)}
+.meter:nth-child(4){--m:var(--c5);--ml:var(--c5l)}
+.meter{border:1px solid var(--line);border-top:3px solid var(--m);border-radius:13px;padding:14px 15px 12px;
+  background:linear-gradient(180deg,var(--ml),var(--paper2) 70%)}
+.meter b{display:block;font:500 clamp(26px,3.4vw,40px)/1 var(--mono);color:var(--m);letter-spacing:-.05em}
+.meter span{display:block;font-size:11px;color:var(--muted);margin-top:7px}
+.scroll-hint{display:flex;align-items:center;gap:9px;font:11px var(--mono);color:var(--faint);margin-top:26px;letter-spacing:.1em}
+.scroll-hint i{width:24px;height:1px;background:var(--faint)}
+
+/* 首屏拍立得 */
+.hero-gallery{position:relative;height:min(48vh,430px);min-height:320px;perspective:1200px}
+.polaroid{position:absolute;width:44%;background:#fff;padding:8px 8px 30px;border-radius:3px;
+  box-shadow:0 18px 44px rgba(60,45,30,.16);transition:transform .5s ease,box-shadow .5s ease;cursor:pointer}
+.polaroid img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:#EEE}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:11px var(--sans);color:#555}
+.polaroid:nth-child(1){left:2%;top:4%;transform:rotate(-7deg);z-index:3}
+.polaroid:nth-child(2){right:1%;top:0;transform:rotate(6deg);z-index:2}
+.polaroid:nth-child(3){left:16%;top:38%;transform:rotate(4deg);z-index:4}
+.polaroid:nth-child(4){right:6%;top:52%;transform:rotate(-5deg);z-index:5}
+.polaroid:hover{transform:rotate(0deg) translateY(-8px) scale(1.04);z-index:8;box-shadow:0 26px 60px rgba(60,45,30,.24)}
+.tape{position:absolute;top:-10px;left:50%;width:64px;height:20px;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(225,200,150,.55);border-radius:2px;z-index:9}
+
+/* 分色彩带 */
+.band{height:4px;background:var(--rainbow);opacity:.55}
+
+/* ---------- 人生清单 ---------- */
+.checklist-section{padding:56px 0 58px}
+.filters{display:flex;gap:4px;padding:4px;background:var(--paper2);border:1px solid var(--line);border-radius:999px}
+.filters button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.filters button[aria-pressed="true"]{background:var(--c4);color:#fff}
+.checklist{border-top:1px solid var(--line)}
+.check-row{display:grid;grid-template-columns:26px 100px 1fr auto;gap:12px;align-items:center;
+  padding:12px 10px;border-bottom:1px solid var(--line2);border-left:3px solid var(--yc,var(--c3));
+  text-decoration:none;transition:background .25s}
+.check-row:hover{background:rgba(216,90,48,.055)}
+.check-box{width:19px;height:19px;border:1.8px solid var(--yc,var(--c3));border-radius:5px;position:relative;flex:none}
+.check-row:hover .check-box::after{content:"✓";position:absolute;inset:-3px 0 0 2px;color:var(--yc,var(--c3));font:700 18px var(--sans);animation:checkin .3s ease}
+@keyframes checkin{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.check-date{font:11px var(--mono);color:var(--faint)}
+.check-place{font-size:15px;font-weight:600;color:var(--ink)}
+.check-place small{font-weight:400;color:var(--faint);font-size:11px;margin-left:8px}
+.check-meta{font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.show-more{display:block;margin:26px auto 0;border:1px solid var(--line);background:var(--paper2);border-radius:999px;
+  padding:11px 28px;font-size:13px;color:var(--muted);cursor:pointer;transition:.2s}
+.show-more:hover{border-color:var(--c4);color:var(--c4)}
+
+/* ---------- 照片墙：年份 + 省份/国家分组 ---------- */
+.photo-section{padding:56px 0 64px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,#F5EFE6,#FBF8F2 58%)}
+.year-nav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:56px;z-index:30;
+  padding:12px 0;margin-bottom:8px;background:rgba(245,239,230,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line2)}
+.year-nav a{font:12px var(--mono);text-decoration:none;padding:5px 13px;border-radius:999px;
+  color:var(--yn);border:1px solid var(--yn);transition:.2s;white-space:nowrap}
+.year-nav a:hover,.year-nav a.on{background:var(--yn);color:#fff}
+.year-block{margin-top:30px;padding-left:20px;border-left:4px solid var(--yc);scroll-margin-top:118px}
+.year-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.year-num{font:600 clamp(46px,7vw,80px)/.95 var(--mono);letter-spacing:-.08em;color:var(--yc)}
+.year-pill{font:11px var(--mono);color:#fff;background:var(--yc);border-radius:999px;padding:4px 11px}
+.year-sub{font-size:13px;color:var(--muted)}
+.prov-group{margin-top:18px}
+.prov-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.prov-name{font-size:13px;font-weight:600;color:#fff;background:var(--yc);border-radius:999px;padding:5px 13px}
+.prov-count{font:11px var(--mono);color:var(--muted)}
+.prov-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 18px;padding:8px 6px 16px}
+.photo-card{position:relative;flex:0 0 auto;width:var(--w,156px);background:#fff;padding:6px 6px 24px;border-radius:2px;
+  box-shadow:0 9px 22px rgba(60,45,30,.13);cursor:pointer;
+  transform:rotate(var(--rot,0deg)) translateY(var(--ty,0px));
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;animation:fadein .55s ease both}
+.photo-card:nth-child(5n+1){--w:150px} .photo-card:nth-child(5n+2){--w:174px}
+.photo-card:nth-child(5n+3){--w:136px} .photo-card:nth-child(5n+4){--w:162px}
+.photo-card:nth-child(5n){--w:144px}
+.photo-card:hover{transform:rotate(0deg) translateY(-8px) scale(1.06);z-index:5;box-shadow:0 22px 46px rgba(60,45,30,.24)}
+.photo-card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:1px;background:#EEE}
+.photo-card .pc-cap{position:absolute;bottom:5px;left:8px;right:8px;font-size:11px;color:#555;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* ---------- 系列分册 ---------- */
+.books-section{padding:56px 0 58px;border-top:1px solid var(--line)}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:30px}
+.book{text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:20px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.book::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--bk);opacity:.28;transition:.25s}
+.book[aria-pressed="true"]{border-color:var(--bk);transform:translateY(-4px);background:linear-gradient(180deg,var(--bkl),var(--paper2) 72%)}
+.book[aria-pressed="true"]::after{opacity:1}
+.book[data-tone="c1"]{--bk:var(--c1);--bkl:var(--c1l)} .book[data-tone="c2"]{--bk:var(--c2);--bkl:var(--c2l)}
+.book[data-tone="c3"]{--bk:var(--c3);--bkl:var(--c3l)} .book[data-tone="c4"]{--bk:var(--c4);--bkl:var(--c4l)}
+.book[data-tone="c5"]{--bk:var(--c5);--bkl:var(--c5l)}
+.book .b-no{font:10px var(--mono);color:var(--faint);letter-spacing:.1em}
+.book .b-name{font-size:19px;font-weight:600;margin:9px 0 5px}
+.book .b-count{font:500 26px/1 var(--mono);color:var(--bk)}
+.book .b-desc{font-size:12px;color:var(--muted);margin-top:11px;line-height:1.6}
+.book-panel{margin-top:22px;border:1px solid var(--line);border-radius:13px;background:var(--paper2);padding:6px 20px 14px}
+.book-panel-head{padding:14px 0 10px;border-bottom:1px solid var(--line2);font:12px var(--mono);color:var(--muted)}
+.book-panel-head b{color:var(--ink)}
+.rows{padding:4px 0}
+.row{display:grid;grid-template-columns:92px 168px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.row:last-child{border:0}
+.row .r-date{font:11px var(--mono);color:var(--faint)}
+.row .r-place{font-weight:500}
+.row a{text-decoration:none;border-bottom:1px solid transparent}
+.row a:hover{border-bottom-color:var(--c4)}
+.row .r-title{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- 尾声 ---------- */
+.outro{padding:64px 0 60px;border-top:1px solid var(--line);text-align:center;
+  background-image:radial-gradient(ellipse 620px 300px at 50% 40%,rgba(114,96,168,.10),transparent 75%)}
+.stamps{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.stamps i{width:12px;height:12px;border-radius:50%;display:block}
+.stamps i:nth-child(1){background:var(--c1)} .stamps i:nth-child(2){background:var(--c2)}
+.stamps i:nth-child(3){background:var(--c3)} .stamps i:nth-child(4){background:var(--c4)}
+.stamps i:nth-child(5){background:var(--c5)}
+.btn{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:12px 24px;border-radius:999px;
+  background:var(--ink);color:#fff;text-decoration:none;font-size:14px;transition:.25s}
+.btn:hover{background:var(--c5);transform:translateY(-2px)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding:34px clamp(20px,5vw,72px) 46px;font-size:12px;color:var(--faint);max-width:1160px;margin:0 auto}
+footer h3{font-size:13px;color:var(--ink);font-weight:500;margin:0 0 8px}
+footer ul{margin:0;padding-left:18px;line-height:1.9;max-width:820px}
+.foot-bottom{margin-top:20px;padding-top:14px;border-top:1px solid var(--line2);font:11px var(--mono);letter-spacing:.04em}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2)}
+.contact .domain{font:600 clamp(21px,3.2vw,32px)/1 var(--mono);letter-spacing:-.03em;
+  background:linear-gradient(100deg,#5B7FB8,#3E8E5A 40%,#D85A30 70%,#B0538E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.contact .mail{font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;cursor:pointer;background:var(--paper2);transition:.2s}
+.contact .mail:hover{border-color:var(--c4);color:var(--c4)}
+.contact .mail-tip{font-size:11px;color:var(--faint);margin-left:-14px}
+.copied{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(12px);z-index:130;
+  background:var(--ink);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;
+  pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(40,39,36,.22)}
+.copied.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.to-top{position:fixed;right:clamp(16px,3vw,34px);bottom:clamp(18px,3vw,34px);z-index:80;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper2);
+  color:var(--ink);font-size:19px;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(40,39,36,.12);
+  display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--c4);color:var(--c4);transform:translateY(-2px)}
+
+/* tooltip */
+.tooltip{position:fixed;z-index:120;pointer-events:none;opacity:0;transition:opacity .15s;max-width:270px;
+  background:var(--ink);color:#fff;border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.6;box-shadow:0 12px 32px rgba(40,39,36,.2)}
+.tooltip.show{opacity:1}
+.tooltip b{display:block;font-size:13px;margin-bottom:3px;font-weight:500}
+.tooltip .tp-meta{font:10px var(--mono);color:#BCB8AE}
+.tooltip ul{margin:7px 0 0;padding-left:15px}
+.tooltip li{margin:2px 0;color:#E2DED5}
+
+body[data-filter="domestic"] .foreign{display:none}
+body[data-filter="overseas"] .home{display:none}
+.checklist.collapsed .check-row:nth-child(n+9){display:none}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:52px}
+  .hero-gallery{height:400px;min-height:400px;max-width:520px}
+  .polaroid{width:40%}
+}
+@media(max-width:760px){
+  .nav{flex-wrap:wrap;gap:10px;padding:10px 18px}
+  .nav-links{gap:13px;order:3;width:100%;overflow-x:auto;margin-left:0}
+  .meters{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:76px 1fr;gap:3px 10px}
+  .row .r-title{grid-column:1/-1;white-space:normal}
+  .check-row{grid-template-columns:22px 1fr auto;gap:8px}
+  .check-meta{grid-column:2/-1}
+  .year-nav{top:96px}
+  .prov-grid{gap:18px 12px;justify-content:center}
+  .photo-card:nth-child(n){--w:132px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body data-filter="all">
+<div class="progress" id="progress"></div>
+<header class="nav">
+  <a class="brand" href="#top"><b>柴西</b><span>chaixi.com.cn</span></a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#checklist" class="on">清单</a>
+    <a href="#photos">照片</a>
+    <a href="#books">分册</a>
+    <a href="#notes">后记</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <div class="hero-top">
+        <span class="eyebrow">跟着她走了七年，顺手记下的</span>
+        <span class="tag">2019 — 2026</span>
+      </div>
+      <h1>人生<em>清单</em></h1>
+      <div class="by">超Carry的柴西</div>
+      <p class="hero-sub">从北海道的雪到贝加尔湖的蓝冰。七年，一百个地方，我按时间排了排，一页页翻给她看过的路。</p>
+      <div class="meters" id="meters">
+        <div class="meter"><b data-count="191">191</b><span>次更新</span></div>
+        <div class="meter"><b data-count="114">114</b><span>段路上影像</span></div>
+        <div class="meter"><b data-count="100">100</b><span>个到过的地方</span></div>
+        <div class="meter"><b data-count="15">15</b><span>个国家 / 地区</span></div>
+      </div>
+      <div class="scroll-hint"><i></i>往下翻，一页页看</div>
+    </div>
+    <div class="hero-gallery" id="heroGallery"></div>
+  </section>
+
+  <div class="band"></div>
+
+  <section class="checklist-section" id="checklist">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / 一站一站</div>
+        <h2>她走过的 100 站</h2>
+        <p>从最早那期排到现在。鼠标停上去，那一行就打个勾；点开，是她当天的那一期。</p>
+      </div>
+      <div class="filters" role="group" aria-label="按范围筛选">
+        <button data-f="all" aria-pressed="true">全都看</button>
+        <button data-f="domestic" aria-pressed="false">家门口</button>
+        <button data-f="overseas" aria-pressed="false">远方</button>
+      </div>
+    </div>
+    <div class="checklist" id="checklistBody"></div>
+    <button class="show-more" id="showMore">把整张清单展开 ↓</button>
+  </section>
+
+  <section class="photo-section" id="photos">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 / 一些照片</div>
+        <h2>照片，按年份和地点摊开</h2>
+        <p>哪一年、在哪个省哪个国家，我都给她归好了。从 2019 翻到 2026，越翻越远。</p>
+      </div>
+    </div>
+    <nav class="year-nav" id="yearNav" aria-label="按年份跳转"></nav>
+    <div id="photoWall"></div>
+  </section>
+
+  <div class="band"></div>
+
+  <section class="books-section" id="books">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">03 / 游记</div>
+        <h2>游记</h2>
+        <p>同一段路还能换个顺序重看。挑一本翻开，看看那阵子她又惦记上哪儿了。</p>
+      </div>
+    </div>
+    <div class="books" id="booksRow"></div>
+    <div class="book-panel" id="bookPanel"></div>
+  </section>
+
+  <section class="outro" id="outro">
+    <div class="stamps"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="eyebrow">未完·继续</div>
+    <a class="btn" href="https://space.bilibili.com/383578614" target="_blank" rel="noopener noreferrer">去她的 B 站主页 <span>↗</span></a>
+  </section>
+</main>
+
+<footer id="notes">
+  <h3>几句说明</h3>
+  <ul>
+    <li>就是一个粉丝自己整理的小站，跟她和平台都没关系，也不赚钱、没广告。</li>
+    <li>从她公开的投稿里一条条挑出来的：到 2026 年 11 月，191 次更新、114 段路上的视频、100 个地方、15 个国家地区。</li>
+  </ul>
+  <div class="contact">
+    <span class="domain">chaixi.com.cn</span>
+    <button class="mail" id="copyMail" type="button" title="点击复制邮箱">imuse@163.com</button>
+    <span class="mail-tip">点一下复制</span>
+  </div>
+  <div class="foot-bottom">人生清单 · 超Carry的柴西 · 2019—2026</div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+<div class="copied" id="copied" role="status" aria-live="polite">邮箱已复制 ✓</div>
+<button class="to-top" id="toTop" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
+
+<script id="timeline-data" type="application/json">{"books":[{"name":"互联网脚替","tone":"c3","desc":"2023—2026 · 从甘肃张掖起步，三山五岳一座座爬过去。","count":28,"ids":["2026-09-23-青海-黄河源","2026-07-18-云南-哀牢山","2026-07-02-四川-四姑娘山","2026-06-22-四川-横断山脉","2026-05-04-浙江-杭州","2026-02-25-广东-惠州-广州","2025-12-20-江苏-盐城","2025-10-23-云南-雨崩-梅里雪山","2025-10-08-河北-保定白石山","2025-08-29-贵州-徒步-101","2025-07-09-印尼-巨蜥与火山","2025-02-13-土耳其-伊斯坦布尔","2024-12-27-未标注-雪山","2024-11-20-北京","2024-10-22-陕西-黄土高原-沙地","2024-09-29-浙江-名山","2024-08-23-四川-峨眉山","2024-07-04-湖北-恩施大峡谷","2024-05-27-江西-武功山","2024-04-29-江西-庐山","2024-03-20-山东-泰山","2024-03-06-安徽-黄山","2024-01-28-北京","2024-01-01-陕西-西安","2023-11-05-甘肃-张掖平山湖","2023-10-02-河南-开封","2023-09-16-浙江-绍兴","2023-08-17-重庆-山城三连"]},{"name":"公路日记","tone":"c4","desc":"2026—2026 · 自己开车跑的长线：贝加尔湖、美国西海岸、新西兰。","count":7,"ids":["2026-11-01-新西兰南北岛-公路日记","2026-07-31-美国西海岸-公路日记","2026-02-08-贝加尔湖-7000km-公路日记"]},{"name":"柴西西游记","tone":"c1","desc":"2024—2024 · 2024 年，和弟弟、外国朋友一起走的川陕鄂。","count":7,"ids":["2024-10-30-陕西-秦岭","2024-10-08-四川-九寨沟","2024-09-07-未标注-小城","2024-09-04-重庆","2024-08-02-云南-香格里拉","2024-07-12-四川-剑门关","2024-06-17-湖北-恩施"]},{"name":"其它分册","tone":"c5","desc":"2020—2023 · 摆烂旅游、俄罗斯异闻录、柴宝快乐生活，还有最早的那些。","count":6,"ids":["2023-11-30-俄罗斯-极光与异闻录","2023-02-12-上海","2022-10-20-江苏-南京","2021-05-23-浙江-舟山","2020-07-31-广东-广州长隆"]}],"trips":[{"id":"2026-11-26-陕西-华山","d":"2026-11-26","y":2026,"s":"陕西·华山","c":"中国","k":"徒步登山","pv":"陕西","se":[],"cover":"assets/BV1dj1EzVE4L.webp","v":[["吓哭了！华山长空栈道是人爬的？和有山挑战天下第一奇险","BV1dj1EzVE4L","assets/BV1dj1EzVE4L.webp"]]},{"id":"2026-11-19-青甘环线-德令哈","d":"2026-11-19","y":2026,"s":"青海·德令哈","c":"中国","k":"自驾公路","pv":"青海","se":[],"cover":"assets/BV1nrst6LEEy.webp","v":[["姐姐，今夜我不关心人类，自驾探索青海德令哈，未被商业化的高原小城","BV1nrst6LEEy","assets/BV1nrst6LEEy.webp"]]},{"id":"2026-11-01-新西兰南北岛-公路日记","d":"2026-11-01","y":2026,"s":"新西兰·皇后镇","c":"新西兰","k":"海外自驾","pv":"新西兰","se":["公路日记"],"cover":"assets/BV1mVWm6GECM.webp","v":[["新西兰的樱花开了，原来和北半球完全相反的春天是这样的…","BV133xr6TEX5","assets/BV133xr6TEX5.webp"],["听说新西兰卖1000一只的黑金鲍泛滥了！我临时起意…","BV1mVWm6GECM","assets/BV1mVWm6GECM.webp"]]},{"id":"2026-09-23-青海-黄河源","d":"2026-09-23","y":2026,"s":"青海·黄河源","c":"中国","k":"自然秘境","pv":"青海","se":["互联网脚替"],"cover":"assets/BV1wTht6cErB.webp","v":[["99%人不了解的黄河源，和苏翊鸣一起去青海4600m高原","BV1wTht6cErB","assets/BV1wTht6cErB.webp"]]},{"id":"2026-07-31-美国西海岸-公路日记","d":"2026-07-31","y":2026,"s":"美国·西海岸","c":"美国","k":"海外自驾","pv":"美国","se":["公路日记"],"cover":"assets/BV12qnt6VEM1.webp","v":[["在美国带柴西连吃了三顿炸鸡…可能不会再来美国了","BV14WGw6UEYb","assets/BV14WGw6UEYb.webp"],["在洛杉矶喝200%糖蜜雪冰城，吃全球最古早麦当劳，有不胖的风险吗","BV1rRut6rEGS","assets/BV1rRut6rEGS.webp"],["自驾穿越美国加州，遭遇野生黑熊，住进绿皮书里汽车hotel","BV1F5Y96uEqs","assets/BV1F5Y96uEqs.webp"],["人性、欲望与奇观，自驾拉斯维加斯，现实夜之城什么样？","BV12qnt6VEM1","assets/BV12qnt6VEM1.webp"]]},{"id":"2026-07-18-云南-哀牢山","d":"2026-07-18","y":2026,"s":"云南·哀牢山","c":"中国","k":"徒步登山","pv":"云南","se":["互联网脚替"],"cover":"assets/BV1tuKw6iE5A.webp","v":[["在人类禁区哀牢山徒步，据说里面1h等于外面60分钟","BV1tuKw6iE5A","assets/BV1tuKw6iE5A.webp"]]},{"id":"2026-07-09-云南-腾冲","d":"2026-07-09","y":2026,"s":"云南·腾冲","c":"中国","k":"城市漫游","pv":"云南","se":[],"cover":"assets/BV1rSM763ETi.webp","v":[["人类对云南的开发程度不足1%…腾冲太好玩了","BV1rSM763ETi","assets/BV1rSM763ETi.webp"]]},{"id":"2026-07-02-四川-四姑娘山","d":"2026-07-02","y":2026,"s":"四川·四姑娘山","c":"中国","k":"徒步登山","pv":"四川","se":["互联网脚替"],"cover":"assets/BV18nTj6JE4N.webp","v":[["和弟弟的四姑娘山川西毕业旅行，终不似少年游","BV18nTj6JE4N","assets/BV18nTj6JE4N.webp"]]},{"id":"2026-06-27-云南-大理","d":"2026-06-27","y":2026,"s":"云南·大理","c":"中国","k":"城市漫游","pv":"云南","se":[],"cover":"assets/BV1JR7p61ER9.webp","v":[["大理就是个巨大的成人兴趣班…完全小众的大理打开方式…","BV1JR7p61ER9","assets/BV1JR7p61ER9.webp"]]},{"id":"2026-06-22-四川-横断山脉","d":"2026-06-22","y":2026,"s":"四川·横断山脉","c":"中国","k":"徒步登山","pv":"四川","se":["互联网脚替"],"cover":"assets/BV1ZC7A6HEkx.webp","v":[["为了一朵花在中国最复杂的山系徒步2天1夜，神奇的高山植物","BV1ZC7A6HEkx","assets/BV1ZC7A6HEkx.webp"]]},{"id":"2026-05-15-摩纳哥-克罗地亚","d":"2026-05-15","y":2026,"s":"摩纳哥 / 克罗地亚","c":"摩纳哥","k":"自驾公路","pv":"摩纳哥","se":[],"cover":"assets/BV1cb5v63E8r.webp","v":[["谁踩刹车谁是狗系列…和极速拍档一起看全球顶级拉力赛WRC","BV1cb5v63E8r","assets/BV1cb5v63E8r.webp"]]},{"id":"2026-05-13-德国-狼堡","d":"2026-05-13","y":2026,"s":"德国·狼堡","c":"德国","k":"城市漫游","pv":"德国","se":[],"cover":"assets/BV1dw556MEKX.webp","v":[["我入职了德国大厂！沉浸式体验德国公司上班的一天…","BV1dw556MEKX","assets/BV1dw556MEKX.webp"]]},{"id":"2026-05-10-意大利-多洛米蒂","d":"2026-05-10","y":2026,"s":"意大利·多洛米蒂","c":"意大利","k":"徒步登山","pv":"意大利","se":[],"cover":"assets/BV1Qo5j6uE4u.webp","v":[["原来这就是苹果emoji表情山的原型…徒步走进了上帝的后花园…","BV1Qo5j6uE4u","assets/BV1Qo5j6uE4u.webp"]]},{"id":"2026-05-04-浙江-杭州","d":"2026-05-04","y":2026,"s":"浙江·杭州","c":"中国","k":"徒步登山","pv":"浙江","se":["互联网脚替"],"cover":"assets/BV129ReB1ExM.webp","v":[["当我以为国内景区审美已经要完蛋了的时候…直到我们来到…","BV129ReB1ExM","assets/BV129ReB1ExM.webp"]]},{"id":"2026-03-07-河西走廊-张掖敦煌","d":"2026-03-07","y":2026,"s":"甘肃·河西走廊","c":"中国","k":"自驾公路","pv":"甘肃","se":[],"cover":"assets/BV1VQPazkEo8.webp","v":[["我住进了国内最强雪山悬崖小屋！跟着张骞重走河西走廊","BV1VQPazkEo8","assets/BV1VQPazkEo8.webp"]]},{"id":"2026-02-25-广东-惠州-广州","d":"2026-02-25","y":2026,"s":"广东·惠州 / 广州","c":"中国","k":"城市漫游","pv":"广东","se":["互联网脚替"],"cover":"assets/BV1J1fxB9EJr.webp","v":[["你话你从未离开广东，不知惠州的海边和广州老城区多好","BV1J1fxB9EJr","assets/BV1J1fxB9EJr.webp"]]},{"id":"2026-02-08-贝加尔湖-7000km-公路日记","d":"2026-02-08","y":2026,"s":"俄罗斯·贝加尔湖","c":"俄罗斯","k":"海外自驾","pv":"俄罗斯","se":["公路日记"],"cover":"assets/BV1UDczzyEMt.webp","v":[["开车7000km去贝加尔湖，探秘苏联第一颗原子弹爆炸的核禁区","BV1gRcFzzEGV","assets/BV1gRcFzzEGV.webp"],["在-40度西伯利亚，当31岁姐姐偶遇一群12岁俄国小女孩的生日聚会…","BV1UDczzyEMt","assets/BV1UDczzyEMt.webp"]]},{"id":"2025-12-24-未标注-海外","d":"2025-12-24","y":2025,"s":"未标注·海外","c":"未标注","k":"海外旅行","pv":"未标注","se":[],"cover":"assets/BV1UJB5BJE6B.webp","v":[["带妹妹人生第一次出国！妹妹：怎么这样早知道烂家里了…","BV1UJB5BJE6B","assets/BV1UJB5BJE6B.webp"]]},{"id":"2025-12-20-江苏-盐城","d":"2025-12-20","y":2025,"s":"江苏·盐城","c":"中国","k":"自然秘境","pv":"江苏","se":["互联网脚替"],"cover":"assets/BV1p2BFBvEeN.webp","v":[["去了江苏盐城，中国人自己的肯尼亚，完全突破对江浙沪的想象","BV1p2BFBvEeN","assets/BV1p2BFBvEeN.webp"]]},{"id":"2025-12-05-西北冬巡-军马场与西夏陵","d":"2025-12-05","y":2025,"s":"甘肃·山丹 / 宁夏·西夏陵","c":"中国","k":"自驾公路","pv":"甘肃","se":[],"cover":"assets/BV1xe2LBME6y.webp","v":[["冬天到西北自驾，看第一任主人是霍去病的军马场，神秘的西夏陵","BV1xe2LBME6y","assets/BV1xe2LBME6y.webp"]]},{"id":"2025-11-06-山西-大同","d":"2025-11-06","y":2025,"s":"山西·大同","c":"中国","k":"人文访古","pv":"山西","se":[],"cover":"assets/BV1pY2FB9EqJ.webp","v":[["山西…一个佛祖来了也要晕碳的地方…","BV1pY2FB9EqJ","assets/BV1pY2FB9EqJ.webp"]]},{"id":"2025-11-01-湖南-浏阳","d":"2025-11-01","y":2025,"s":"湖南·浏阳","c":"中国","k":"城市漫游","pv":"湖南","se":[],"cover":"assets/BV1Pa1jBvE32.webp","v":[["浏阳烟花已经进化成这样了！？老外：16000架无人机这对吗…","BV1Pa1jBvE32","assets/BV1Pa1jBvE32.webp"]]},{"id":"2025-10-23-云南-雨崩-梅里雪山","d":"2025-10-23","y":2025,"s":"云南·雨崩 / 梅里雪山","c":"中国","k":"徒步登山","pv":"云南","se":["互联网脚替"],"cover":"assets/BV1aasBzGEaR.webp","v":[["和好友冒雨徒步雨崩12km，藏在梅里雪山里的秘境…【互联网脚替17】","BV1aasBzGEaR","assets/BV1aasBzGEaR.webp"]]},{"id":"2025-10-08-河北-保定白石山","d":"2025-10-08","y":2025,"s":"河北·保定白石山","c":"中国","k":"徒步登山","pv":"河北","se":["互联网脚替"],"cover":"assets/BV1DLxezhEeT.webp","v":[["周末带妹妹去河北爬太行山！妹妹：我再也不信你的邪了…","BV1DLxezhEeT","assets/BV1DLxezhEeT.webp"]]},{"id":"2025-10-04-冰岛","d":"2025-10-04","y":2025,"s":"冰岛","c":"冰岛","k":"海外旅行","pv":"冰岛","se":[],"cover":"assets/BV1Cqx4zAEmA.webp","v":[["当我陪一位盲人女孩来到冰岛...","BV1Cqx4zAEmA","assets/BV1Cqx4zAEmA.webp"]]},{"id":"2025-09-19-越南","d":"2025-09-19","y":2025,"s":"越南","c":"越南","k":"城市漫游","pv":"越南","se":[],"cover":"assets/BV1EsptzJE3y.webp","v":[["越南本地大学生带我玩越南！到底有啥不一样？","BV1EsptzJE3y","assets/BV1EsptzJE3y.webp"]]},{"id":"2025-09-06-未标注-山地","d":"2025-09-06","y":2025,"s":"未标注·山地","c":"中国","k":"徒步登山","pv":"未标注","se":[],"cover":"assets/BV1wWYTzdEPe.webp","v":[["真有传说中的吸蚊虫体质吗？和无穷小亮一起爬山捉虫！","BV1wWYTzdEPe","assets/BV1wWYTzdEPe.webp"]]},{"id":"2025-08-29-贵州-徒步-101","d":"2025-08-29","y":2025,"s":"贵州","c":"中国","k":"自然秘境","pv":"贵州","se":["互联网脚替"],"cover":"assets/BV1AqnqzLEKz.webp","v":[["你们贵州人嘴真严啊…这么有意思的地方怎么不早说！？","BV1A1hXzHEou","assets/BV1A1hXzHEou.webp"],["暴雨贵州徒步25km累到崩溃！柴西：下次真别喊我了","BV1AqnqzLEKz","assets/BV1AqnqzLEKz.webp"]]},{"id":"2025-08-23-广西-桂林及周边","d":"2025-08-23","y":2025,"s":"广西·桂林及周边","c":"中国","k":"自然秘境","pv":"广西","se":[],"cover":"assets/BV1oQevzPEQ1.webp","v":[["来之前也没人说广西这么美啊！以为桂林已经很美了，直到我们去了...","BV1oQevzPEQ1","assets/BV1oQevzPEQ1.webp"]]},{"id":"2025-07-09-印尼-巨蜥与火山","d":"2025-07-09","y":2025,"s":"印尼·火山","c":"印度尼西亚","k":"徒步登山","pv":"印度尼西亚","se":["互联网脚替"],"cover":"assets/BV1RmgAzVEhh.webp","v":[["最好的朋友结婚了…还能凌晨喊她爬火山吗？！【互联网脚替15】","BV1qiGwzSEZ2","assets/BV1qiGwzSEZ2.webp"],["印尼荒野直面科摩多巨蜥!？树奈奈：你这表情像哭…","BV1RmgAzVEhh","assets/BV1RmgAzVEhh.webp"]]},{"id":"2025-06-19-吉林-深山","d":"2025-06-19","y":2025,"s":"吉林·深山","c":"中国","k":"自然秘境","pv":"吉林","se":[],"cover":"assets/BV1eSN4zaEJ7.webp","v":[["东北虎：别铲了吃不下了…进吉林深山找野生动物什么体验？","BV1eSN4zaEJ7","assets/BV1eSN4zaEJ7.webp"]]},{"id":"2025-06-13-马来西亚-亚庇","d":"2025-06-13","y":2025,"s":"马来西亚·亚庇","c":"马来西亚","k":"海外旅行","pv":"马来西亚","se":[],"cover":"assets/BV13mMuzQE6M.webp","v":[["重回9年前毕业旅行的地方，人生真的有突如其来的惊喜…","BV13mMuzQE6M","assets/BV13mMuzQE6M.webp"]]},{"id":"2025-05-17-日本-京都","d":"2025-05-17","y":2025,"s":"日本·京都","c":"日本","k":"城市漫游","pv":"日本","se":[],"cover":"assets/BV1QwEtz8EYg.webp","v":[["来了京都旅游，才知道这里为什么是日本人的家乡...","BV1QwEtz8EYg","assets/BV1QwEtz8EYg.webp"]]},{"id":"2025-04-18-新疆-沙漠到冰川","d":"2025-04-18","y":2025,"s":"新疆·沙漠到冰川","c":"中国","k":"自驾公路","pv":"新疆","se":[],"cover":"assets/BV1bhoNYjE8p.webp","v":[["姐弟俩自驾新疆封神路线，1000公里从沙漠无人区开到高原冰川…","BV1bhoNYjE8p","assets/BV1bhoNYjE8p.webp"]]},{"id":"2025-03-24-江西-望仙谷","d":"2025-03-24","y":2025,"s":"江西·望仙谷","c":"中国","k":"城市漫游","pv":"江西","se":[],"cover":"assets/BV1fkoyY3ERd.webp","v":[["我说下雨真烦你说烟雨江南，算了和你们北方人说不清楚","BV1fkoyY3ERd","assets/BV1fkoyY3ERd.webp"]]},{"id":"2025-03-21-日本-东京","d":"2025-03-21","y":2025,"s":"日本·东京","c":"日本","k":"城市漫游","pv":"日本","se":[],"cover":"assets/BV1HvX6YdEer.webp","v":[["和姐妹来了传说中的xxxx一番街…还得是东京啊…","BV1HvX6YdEer","assets/BV1HvX6YdEer.webp"]]},{"id":"2025-03-01-山东-威海","d":"2025-03-01","y":2025,"s":"山东·威海","c":"中国","k":"城市漫游","pv":"山东","se":[],"cover":"assets/BV1pDXDYxEZf.webp","v":[["那很坏了，真有大学生跟姐姐出门不挨骂吗","BV1pDXDYxEZf","assets/BV1pDXDYxEZf.webp"]]},{"id":"2025-02-13-土耳其-伊斯坦布尔","d":"2025-02-13","y":2025,"s":"土耳其·伊斯坦布尔","c":"土耳其","k":"城市漫游","pv":"土耳其","se":["互联网脚替"],"cover":"assets/BV1xsKpe2E4w.webp","v":[["姐妹两土耳其街头暴走12km，悬着的心终于死了【互联网脚替14】","BV1xsKpe2E4w","assets/BV1xsKpe2E4w.webp"]]},{"id":"2025-01-27-匈牙利-布达佩斯","d":"2025-01-27","y":2025,"s":"匈牙利·布达佩斯","c":"匈牙利","k":"城市漫游","pv":"匈牙利","se":[],"cover":"assets/BV1tAf2YeEYn.webp","v":[["姐妹两第一次去匈牙利旅游，英语捉急惊呆了欧洲路人…","BV1tAf2YeEYn","assets/BV1tAf2YeEYn.webp"]]},{"id":"2025-01-05-新疆-雪地","d":"2025-01-05","y":2025,"s":"新疆·雪地","c":"中国","k":"自驾公路","pv":"新疆","se":[],"cover":"assets/BV1ZsrAYmEHj.webp","v":[["和姐妹第一次雪地开房车吃泡面！零下20度直接陷车...","BV1ZsrAYmEHj","assets/BV1ZsrAYmEHj.webp"]]},{"id":"2024-12-27-未标注-雪山","d":"2024-12-27","y":2024,"s":"未标注·雪山","c":"中国","k":"徒步登山","pv":"未标注","se":["互联网脚替"],"cover":"assets/BV1bsCEYDEmU.webp","v":[["和世界失联8h，我们在雪山里找到传说中的蓝眼泪...【互联网脚替13】","BV1bsCEYDEmU","assets/BV1bsCEYDEmU.webp"]]},{"id":"2024-12-14-新西兰-峡湾","d":"2024-12-14","y":2024,"s":"新西兰·峡湾","c":"新西兰","k":"海外自驾","pv":"新西兰","se":[],"cover":"assets/BV1CDB5YUEPy.webp","v":[["中国唯一没有的峡湾地貌什么样？感觉在新西兰上了个大当…","BV1CDB5YUEPy","assets/BV1CDB5YUEPy.webp"]]},{"id":"2024-12-05-吉林-长白山","d":"2024-12-05","y":2024,"s":"吉林·长白山","c":"中国","k":"徒步登山","pv":"吉林","se":[],"cover":"assets/BV1FyiDYkEYV.webp","v":[["下雪后的长白山封神了！南方人实测4天3晚长白山之行！","BV1FyiDYkEYV","assets/BV1FyiDYkEYV.webp"]]},{"id":"2024-11-20-北京","d":"2024-11-20","y":2024,"s":"北京","c":"中国","k":"城市漫游","pv":"北京","se":["互联网脚替"],"cover":"assets/BV1m6STYYEGb.webp","v":[["跟无穷小亮游北京什么体验？亮：得亏世界上有藏狐【互联网脚替12】","BV1m6STYYEGb","assets/BV1m6STYYEGb.webp"]]},{"id":"2024-11-16-云南-虎跳峡","d":"2024-11-16","y":2024,"s":"云南·虎跳峡","c":"中国","k":"徒步登山","pv":"云南","se":[],"cover":"assets/BV1scmfYPES3.webp","v":[["太好了家人们是虎跳峡！连走28km把韩国人的半月板也干废啦！","BV1scmfYPES3","assets/BV1scmfYPES3.webp"]]},{"id":"2024-10-30-陕西-秦岭","d":"2024-10-30","y":2024,"s":"陕西·秦岭","c":"中国","k":"徒步登山","pv":"陕西","se":["柴西西游记"],"cover":"assets/BV1BgSqYvEDU.webp","v":[["这一刻才懂...秦岭为什么是中国南北分界线...地理书世界具像化了【柴西西游记】","BV1BgSqYvEDU","assets/BV1BgSqYvEDU.webp"]]},{"id":"2024-10-22-陕西-黄土高原-沙地","d":"2024-10-22","y":2024,"s":"陕西·黄土高原 / 沙地","c":"中国","k":"自然秘境","pv":"陕西","se":["互联网脚替"],"cover":"assets/BV1wRyHYQE1d.webp","v":[["打卡中国第一个即将消失的沙漠，真是正版黄土高原吗？？【互联网脚替11】","BV1wRyHYQE1d","assets/BV1wRyHYQE1d.webp"]]},{"id":"2024-10-08-四川-九寨沟","d":"2024-10-08","y":2024,"s":"四川·九寨沟","c":"中国","k":"自然秘境","pv":"四川","se":["柴西西游记"],"cover":"assets/BV1ku2nYnEEU.webp","v":[["通了高铁的九寨沟到底有多强！？这就是中国顶级景区的含金量【柴西西游记】","BV1ku2nYnEEU","assets/BV1ku2nYnEEU.webp"]]},{"id":"2024-09-29-浙江-名山","d":"2024-09-29","y":2024,"s":"浙江·名山","c":"中国","k":"徒步登山","pv":"浙江","se":["互联网脚替"],"cover":"assets/BV1EGxreTEPr.webp","v":[["徐霞客严选！！这座浙江名山真的严重被低估…雨天封神了！【互联网脚替10】","BV1EGxreTEPr","assets/BV1EGxreTEPr.webp"]]},{"id":"2024-09-07-未标注-小城","d":"2024-09-07","y":2024,"s":"未标注·小城","c":"中国","k":"城市漫游","pv":"未标注","se":["柴西西游记"],"cover":"assets/BV1hpHZefEzp.webp","v":[["每次和姐姐出门都被拷打！亲弟：我和学校女同学真不认识…【柴西西游记05】","BV1hpHZefEzp","assets/BV1hpHZefEzp.webp"]]},{"id":"2024-09-04-重庆","d":"2024-09-04","y":2024,"s":"重庆","c":"中国","k":"城市漫游","pv":"重庆","se":["柴西西游记"],"cover":"assets/BV1tLpcewEiV.webp","v":[["带着外国友人暴走重庆，你甚至可以体验足浴采耳和算命…【柴西西游记04】","BV1tLpcewEiV","assets/BV1tLpcewEiV.webp"]]},{"id":"2024-08-23-四川-峨眉山","d":"2024-08-23","y":2024,"s":"四川·峨眉山","c":"中国","k":"徒步登山","pv":"四川","se":["互联网脚替"],"cover":"assets/BV1v1421t7ZS.webp","v":[["带外国朋友37km爬峨眉山！kerry：中国的山再也不爬了【互联网脚替09】","BV1v1421t7ZS","assets/BV1v1421t7ZS.webp"]]},{"id":"2024-08-02-云南-香格里拉","d":"2024-08-02","y":2024,"s":"云南·香格里拉","c":"中国","k":"自然秘境","pv":"云南","se":["柴西西游记"],"cover":"assets/BV1tS421X7kG.webp","v":[["什么先天采菌圣体！？来云南深山采菌是一个能吃的没有啊！！【柴西西游记03】","BV1tS421X7kG","assets/BV1tS421X7kG.webp"]]},{"id":"2024-07-12-四川-剑门关","d":"2024-07-12","y":2024,"s":"四川·剑门关","c":"中国","k":"人文访古","pv":"四川","se":["柴西西游记"],"cover":"assets/BV1Yz421q7nQ.webp","v":[["重游剑门关，有山：弹幕说我和庞统一样丑，我觉得很搞笑【柴西西游记02】","BV1Yz421q7nQ","assets/BV1Yz421q7nQ.webp"]]},{"id":"2024-07-04-湖北-恩施大峡谷","d":"2024-07-04","y":2024,"s":"湖北·恩施大峡谷","c":"中国","k":"徒步登山","pv":"湖北","se":["互联网脚替"],"cover":"assets/BV1RS411A7RZ.webp","v":[["来湖北爬山开到隐藏款了…恩施大峡谷根本走不完啊！！【互联网脚替08】","BV1RS411A7RZ","assets/BV1RS411A7RZ.webp"]]},{"id":"2024-06-17-湖北-恩施","d":"2024-06-17","y":2024,"s":"湖北·恩施","c":"中国","k":"自驾公路","pv":"湖北","se":["柴西西游记"],"cover":"assets/BV1MS421o7pf.webp","v":[["30岁第一天自驾湖北，悬崖上发现绝美瀑布【柴西西游记01】","BV1MS421o7pf","assets/BV1MS421o7pf.webp"]]},{"id":"2024-05-27-江西-武功山","d":"2024-05-27","y":2024,"s":"江西·武功山","c":"中国","k":"徒步登山","pv":"江西","se":["互联网脚替"],"cover":"assets/BV13U411o7AC.webp","v":[["妈妈，人生是武功山，旷野上全是大学生...【互联网脚替07】","BV13U411o7AC","assets/BV13U411o7AC.webp"]]},{"id":"2024-05-08-江苏-南京红山动物园","d":"2024-05-08","y":2024,"s":"江苏·南京红山动物园","c":"中国","k":"城市漫游","pv":"江苏","se":[],"cover":"assets/BV1cx4y1i7yr.webp","v":[["第一次在动物园帐篷过夜...被狼叫吵得一晚上没睡...","BV1cx4y1i7yr","assets/BV1cx4y1i7yr.webp"]]},{"id":"2024-04-29-江西-庐山","d":"2024-04-29","y":2024,"s":"江西·庐山","c":"中国","k":"徒步登山","pv":"江西","se":["互联网脚替"],"cover":"assets/BV1gw4m1C7iK.webp","v":[["别再说李白骗你们了！和有山爬庐山，暴雨中的瀑布【互联网脚替06】","BV1gw4m1C7iK","assets/BV1gw4m1C7iK.webp"]]},{"id":"2024-04-04-泰国-清迈与靶场","d":"2024-04-04","y":2024,"s":"泰国","c":"泰国","k":"海外旅行","pv":"泰国","se":[],"cover":"assets/BV1am41167pK.webp","v":[["原来真枪也有物理外挂！？探秘泰国靶场！第一次感受真枪！","BV1fm421E7k9","assets/BV1fm421E7k9.webp"],["大学生第一次出国，弟弟：下次可以不和3个姐姐出门吗？","BV1am41167pK","assets/BV1am41167pK.webp"]]},{"id":"2024-04-01-上海","d":"2024-04-01","y":2024,"s":"上海","c":"中国","k":"城市漫游","pv":"上海","se":[],"cover":"assets/BV1Dx4y127Ro.webp","v":[["我用65年前的旅游攻略当导游，把游客导坟地去了？","BV1Dx4y127Ro","assets/BV1Dx4y127Ro.webp"]]},{"id":"2024-03-31-广东-佛山","d":"2024-03-31","y":2024,"s":"广东·佛山","c":"中国","k":"城市漫游","pv":"广东","se":[],"cover":"assets/BV1iJ4m1L7x5.webp","v":[["跟着大学生24h特种兵吃佛山！终于明白食到爆肚...","BV1iJ4m1L7x5","assets/BV1iJ4m1L7x5.webp"]]},{"id":"2024-03-20-山东-泰山","d":"2024-03-20","y":2024,"s":"山东·泰山","c":"中国","k":"徒步登山","pv":"山东","se":["互联网脚替"],"cover":"assets/BV1Dx4y127bB.webp","v":[["来了泰山才明白什么叫小小泰山，就这？易如反掌！很一般啊？拿下！【互联网脚替05】","BV1Dx4y127bB","assets/BV1Dx4y127bB.webp"]]},{"id":"2024-03-06-安徽-黄山","d":"2024-03-06","y":2024,"s":"安徽·黄山","c":"中国","k":"徒步登山","pv":"安徽","se":["互联网脚替"],"cover":"assets/BV1wj421U7B5.webp","v":[["雾雨天徒步黄山！忽然懂了什么叫中国山水画...【互联网脚替04】","BV1wj421U7B5","assets/BV1wj421U7B5.webp"]]},{"id":"2024-02-23-广东-潮汕","d":"2024-02-23","y":2024,"s":"广东·潮汕","c":"中国","k":"人文访古","pv":"广东","se":[],"cover":"assets/BV1bJ4m1s7Ms.webp","v":[["潮汕dj营老爷我大为震撼…真不是2077年才有的过年方式吗","BV1bJ4m1s7Ms","assets/BV1bJ4m1s7Ms.webp"]]},{"id":"2024-01-28-北京","d":"2024-01-28","y":2024,"s":"北京","c":"中国","k":"城市漫游","pv":"北京","se":["互联网脚替"],"cover":"assets/BV1Mg4y1e74E.webp","v":[["在北京花的最值的2块钱...北京旅游一定不能错过的地方！！【互联网脚替03】","BV1Mg4y1e74E","assets/BV1Mg4y1e74E.webp"]]},{"id":"2024-01-19-北京-清华","d":"2024-01-19","y":2024,"s":"北京·清华","c":"中国","k":"城市漫游","pv":"北京","se":[],"cover":"assets/BV1Kg4y1U78U.webp","v":[["和Zhan一起逛清华！Zhan：你这节目全靠嘉宾发挥是吧","BV1Kg4y1U78U","assets/BV1Kg4y1U78U.webp"]]},{"id":"2024-01-05-四川-三星堆","d":"2024-01-05","y":2024,"s":"四川·三星堆","c":"中国","k":"人文访古","pv":"四川","se":[],"cover":"assets/BV1Z64y1E7mg.webp","v":[["去三星堆看远古大型祭祀品真是毛骨悚然…20几年最震撼的博物馆","BV1Z64y1E7mg","assets/BV1Z64y1E7mg.webp"]]},{"id":"2024-01-01-陕西-西安","d":"2024-01-01","y":2024,"s":"陕西·西安","c":"中国","k":"人文访古","pv":"陕西","se":["互联网脚替"],"cover":"assets/BV13N4y1i7Jy.webp","v":[["秦始皇来了也得买票！来西安2天去了3个兵马俑馆...【互联网脚替02】","BV13N4y1i7Jy","assets/BV13N4y1i7Jy.webp"]]},{"id":"2023-11-30-俄罗斯-极光与异闻录","d":"2023-11-30","y":2023,"s":"俄罗斯","c":"俄罗斯","k":"海外旅行","pv":"俄罗斯","se":["俄罗斯异闻录","柴宝快乐生活"],"cover":"assets/BV1Zj411p72b.webp","v":[["这就是俄罗斯狗熊 4700hp 护甲329 魔抗201","BV1w94y1E7rG","assets/BV1w94y1E7rG.webp"],["在俄罗斯看极光！性价比拉满！怎么之前没人告诉我！！【柴宝快乐生活02】","BV12b4y1L79B","assets/BV12b4y1L79B.webp"],["俄罗斯也卖原神周边？冬宫镇馆之宝是乾隆不要的！【俄罗斯异闻录vlog】","BV1Zj411p72b","assets/BV1Zj411p72b.webp"]]},{"id":"2023-11-05-甘肃-张掖平山湖","d":"2023-11-05","y":2023,"s":"甘肃·张掖平山湖","c":"中国","k":"自然秘境","pv":"甘肃","se":["互联网脚替"],"cover":"assets/BV1ju4y187AN.webp","v":[["被严重低估的甘肃小城！南方人震惊！【互联网脚替01】甘肃·张掖","BV1ju4y187AN","assets/BV1ju4y187AN.webp"]]},{"id":"2023-10-31-甘肃-酒泉-东风航天城","d":"2023-10-31","y":2023,"s":"甘肃·酒泉 / 东风航天城","c":"中国","k":"自然秘境","pv":"甘肃","se":[],"cover":"assets/BV1RM411X7Jo.webp","v":[["只睡了2小时跑西北看火箭发射，我怎么一有事儿前一天晚上就睡不着啊！！","BV1RM411X7Jo","assets/BV1RM411X7Jo.webp"]]},{"id":"2023-10-02-河南-开封","d":"2023-10-02","y":2023,"s":"河南·开封","c":"中国","k":"城市漫游","pv":"河南","se":["互联网脚替"],"cover":"assets/BV1DN4y1f7aJ.webp","v":[["河南开封…20几年去过的最离谱的旅游城市…震撼我一整年啊","BV1DN4y1f7aJ","assets/BV1DN4y1f7aJ.webp"]]},{"id":"2023-09-16-浙江-绍兴","d":"2023-09-16","y":2023,"s":"浙江·绍兴","c":"中国","k":"城市漫游","pv":"浙江","se":["互联网脚替"],"cover":"assets/BV13P411h7iF.webp","v":[["救命！迅哥儿你家真好玩啊！！在鲁迅故里绍兴暴走10km","BV13P411h7iF","assets/BV13P411h7iF.webp"]]},{"id":"2023-09-06-上海-自然博物馆","d":"2023-09-06","y":2023,"s":"上海·自然博物馆","c":"中国","k":"城市漫游","pv":"上海","se":[],"cover":"assets/BV1Lw411U7S1.webp","v":[["巨物恐惧症慎入啊啊啊！第一次逛魔都自然博物馆，给我吓鼠！","BV1Lw411U7S1","assets/BV1Lw411U7S1.webp"]]},{"id":"2023-08-17-重庆-山城三连","d":"2023-08-17","y":2023,"s":"重庆","c":"中国","k":"徒步登山","pv":"重庆","se":["互联网脚替"],"cover":"assets/BV1S94y1z7Ds.webp","v":[["重庆的楼梯真是比我的命都长！崩溃！！一人暴走10km","BV1RG411Z77m","assets/BV1RG411Z77m.webp"],["沉浸式体验重庆出租！师傅：现在晓得啥子叫藤原拓海！","BV15N411B7RB","assets/BV15N411B7RB.webp"],["传世经典！和山城小栗旬永琪决战台球厅！这一杆是...","BV1S94y1z7Ds","assets/BV1S94y1z7Ds.webp"]]},{"id":"2023-07-23-四川-剑门关","d":"2023-07-23","y":2023,"s":"四川·剑门关","c":"中国","k":"人文访古","pv":"四川","se":[],"cover":"assets/BV1qj411R77y.webp","v":[["百大up有山当众给我写诗！写的很好，下次别写了","BV1qj411R77y","assets/BV1qj411R77y.webp"]]},{"id":"2023-07-07-黄河溯源-洛阳","d":"2023-07-07","y":2023,"s":"河南·洛阳","c":"中国","k":"人文访古","pv":"河南","se":[],"cover":"assets/BV1WW4y1Z7Dr.webp","v":[["第一次来洛阳古墓博物馆，不仅接地气，还接地府！","BV1yN411m7a1","assets/BV1yN411m7a1.webp"],["李白没有骗我！“黄河之水天上来“原来真的存在啊！！！好自由！！","BV1WW4y1Z7Dr","assets/BV1WW4y1Z7Dr.webp"]]},{"id":"2023-06-19-泰国","d":"2023-06-19","y":2023,"s":"泰国","c":"泰国","k":"海外旅行","pv":"泰国","se":[],"cover":"assets/BV1tV4y117yf.webp","v":[["三年了！终于出国玩了！！（爆哭）是泰国漂亮姐姐了！！","BV1tV4y117yf","assets/BV1tV4y117yf.webp"]]},{"id":"2023-06-14-江西-景德镇","d":"2023-06-14","y":2023,"s":"江西·景德镇","c":"中国","k":"城市漫游","pv":"江西","se":[],"cover":"assets/BV11h4y1g7xd.webp","v":[["没有人能空着手离开景德镇！后悔！我怎么现在才去！！","BV11h4y1g7xd","assets/BV11h4y1g7xd.webp"]]},{"id":"2023-05-29-江苏-南京紫金山","d":"2023-05-29","y":2023,"s":"江苏·南京紫金山","c":"中国","k":"徒步登山","pv":"江苏","se":[],"cover":"assets/BV1LV4y1z7ZX.webp","v":[["勇敢者先体验世界！人生第一次夜爬紫金山（没野猪555）！！","BV1LV4y1z7ZX","assets/BV1LV4y1z7ZX.webp"]]},{"id":"2023-05-01-浙江-杭州","d":"2023-05-01","y":2023,"s":"浙江·杭州","c":"中国","k":"城市漫游","pv":"浙江","se":[],"cover":"assets/BV1ca4y1578x.webp","v":[["带弟弟旅游去了！这次没整他（确信）杭州真是好地方呀！","BV1ca4y1578x","assets/BV1ca4y1578x.webp"]]},{"id":"2023-04-19-山东-淄博","d":"2023-04-19","y":2023,"s":"山东·淄博","c":"中国","k":"城市漫游","pv":"山东","se":[],"cover":"assets/BV1jh411E7NV.webp","v":[["去淄博吃烧烤了！（三宋小静请客）主打一个不花钱","BV1jh411E7NV","assets/BV1jh411E7NV.webp"]]},{"id":"2023-03-29-江苏-南京红山动物园","d":"2023-03-29","y":2023,"s":"江苏·南京红山动物园","c":"中国","k":"城市漫游","pv":"江苏","se":[],"cover":"assets/BV1hM411M74t.webp","v":[["糟糕，一年4000在动物园认养的黑猩猩，好像是个老六","BV1hM411M74t","assets/BV1hM411M74t.webp"]]},{"id":"2023-02-12-上海","d":"2023-02-12","y":2023,"s":"上海","c":"中国","k":"城市漫游","pv":"上海","se":["摆烂旅游"],"cover":"assets/BV1ce4y1w7Va.webp","v":[["摆烂旅游也太爽了吧！！在上海的一个雨天","BV1ce4y1w7Va","assets/BV1ce4y1w7Va.webp"]]},{"id":"2023-01-07-上海-天文馆","d":"2023-01-07","y":2023,"s":"上海·天文馆","c":"中国","k":"城市漫游","pv":"上海","se":[],"cover":"assets/BV1Jx4y1G73Y.webp","v":[["我只花了30块钱，她居然成为了全世界最开心的女人！","BV1Jx4y1G73Y","assets/BV1Jx4y1G73Y.webp"]]},{"id":"2022-12-14-江西","d":"2022-12-14","y":2022,"s":"江西","c":"中国","k":"城市漫游","pv":"江西","se":[],"cover":"assets/BV1TK411z7b5.webp","v":[["我不懂，江西的存在感为什么可以这么低啊！？","BV1TK411z7b5","assets/BV1TK411z7b5.webp"]]},{"id":"2022-11-20-四川-成都","d":"2022-11-20","y":2022,"s":"四川·成都","c":"中国","k":"城市漫游","pv":"四川","se":[],"cover":"assets/BV14Y411f7ZS.webp","v":[["成都的好吃的也太多啦！和闺蜜一起去成都吃香喝辣！！","BV14Y411f7ZS","assets/BV14Y411f7ZS.webp"]]},{"id":"2022-11-16-福建-厦门","d":"2022-11-16","y":2022,"s":"福建·厦门","c":"中国","k":"城市漫游","pv":"福建","se":[],"cover":"assets/BV1cY411o7PF.webp","v":[["厦门的海真是让人流连忘返","BV1cY411o7PF","assets/BV1cY411o7PF.webp"]]},{"id":"2022-10-20-江苏-南京","d":"2022-10-20","y":2022,"s":"江苏·南京","c":"中国","k":"城市漫游","pv":"江苏","se":["摆烂旅游"],"cover":"assets/BV18t4y1u7Z1.webp","v":[["原来摆烂旅游这么爽啊！！【南京篇】","BV18t4y1u7Z1","assets/BV18t4y1u7Z1.webp"]]},{"id":"2022-09-10-江苏-苏州","d":"2022-09-10","y":2022,"s":"江苏·苏州","c":"中国","k":"城市漫游","pv":"江苏","se":[],"cover":"assets/BV15V4y1g7GC.webp","v":[["给姐妹准备生日惊喜，苏州的旗袍真的好看！！","BV15V4y1g7GC","assets/BV15V4y1g7GC.webp"]]},{"id":"2022-08-14-浙江-杭州","d":"2022-08-14","y":2022,"s":"浙江·杭州","c":"中国","k":"城市漫游","pv":"浙江","se":[],"cover":"assets/BV1AY4y1c7yc.webp","v":[["怨种闺蜜喝了50度的杨梅酒，场面一度控制不住....","BV1AY4y1c7yc","assets/BV1AY4y1c7yc.webp"]]},{"id":"2022-07-26-上海","d":"2022-07-26","y":2022,"s":"上海","c":"中国","k":"城市漫游","pv":"上海","se":[],"cover":"assets/BV1de4y1Q74Y.webp","v":[["关于友谊和上海的记忆","BV1de4y1Q74Y","assets/BV1de4y1Q74Y.webp"]]},{"id":"2021-05-23-浙江-舟山","d":"2021-05-23","y":2021,"s":"浙江·舟山","c":"中国","k":"城市漫游","pv":"浙江","se":["早期 Vlog"],"cover":"assets/BV1W5411u7zn.webp","v":[["小柴Vlog：和姐妹拍一组夏日写真！在海上日出开始之前","BV1W5411u7zn","assets/BV1W5411u7zn.webp"]]},{"id":"2020-12-11-上海-崇明岛","d":"2020-12-11","y":2020,"s":"上海·崇明岛","c":"中国","k":"城市漫游","pv":"上海","se":[],"cover":"assets/BV13v411b7A3.webp","v":[["【柴西】芜湖起飞！带树奈奈610去崇明岛飞无人机啦！！！","BV13v411b7A3","assets/BV13v411b7A3.webp"]]},{"id":"2020-07-31-广东-广州长隆","d":"2020-07-31","y":2020,"s":"广东·广州长隆","c":"中国","k":"城市漫游","pv":"广东","se":["早期 Vlog"],"cover":"assets/BV1gD4y1U7NE.webp","v":[["【柴西】小柴Vlog：去广州长隆动物园探险咯","BV1gD4y1U7NE","assets/BV1gD4y1U7NE.webp"]]},{"id":"2020-04-28-浙江-杭州","d":"2020-04-28","y":2020,"s":"浙江·杭州","c":"中国","k":"城市漫游","pv":"浙江","se":[],"cover":"assets/BV1Z5411x7ME.webp","v":[["【柴西】杭州Vlog：和希然一起重返大学校园","BV1Z5411x7ME","assets/BV1Z5411x7ME.webp"]]},{"id":"2020-01-17-日本-北海道","d":"2020-01-17","y":2020,"s":"日本·北海道","c":"日本","k":"海外旅行","pv":"日本","se":[],"cover":"assets/BV1e7411a7rB.webp","v":[["【柴西】小柴の北海道Vlog 被日本男高中生搭讪，好现实啊！！！","BV1kJ411E7xW","assets/BV1kJ411E7xW.webp"],["【柴西】智商税！？日本1w块一晚和600一晚的酒店差别到底有多大？？？北海道Vlog","BV1e7411a7rB","assets/BV1e7411a7rB.webp"]]},{"id":"2019-12-06-海南-海口","d":"2019-12-06","y":2019,"s":"海南·海口","c":"中国","k":"城市漫游","pv":"海南","se":[],"cover":"assets/BV1BJ411i7hW.webp","v":[["【柴西】小柴の海口Vlog  这么多带明星，竟然还有人找我要合影呢","BV1BJ411i7hW","assets/BV1BJ411i7hW.webp"]]},{"id":"2019-09-02-辽宁-大连","d":"2019-09-02","y":2019,"s":"辽宁·大连","c":"中国","k":"城市漫游","pv":"辽宁","se":[],"cover":"assets/BV1s441117oQ.webp","v":[["【柴西】小柴の大连记录 看看真正的中国机甲","BV1s441117oQ","assets/BV1s441117oQ.webp"]]}],"yearColors":{"2019":"#5B7FB8","2020":"#3F9C9A","2021":"#7A6FB0","2022":"#3E8E5A","2023":"#C08A3C","2024":"#D85A30","2025":"#B0538E","2026":"#4A8FB5"}}</script>
+<script>
+(function(){
+  'use strict';
+  var DATA=JSON.parse(document.getElementById('timeline-data').textContent);
+  var trips=DATA.trips,books=DATA.books,yearColors=DATA.yearColors;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function url(b){return 'https://www.bilibili.com/video/'+b;}
+  function colorOf(y){return yearColors[y]||'#3E8E5A';}
+  function isForeign(t){return t.c!=='中国';}
+  function byId(id){return trips.filter(function(t){return t.id===id;})[0];}
+
+  var sorted=trips.slice().sort(function(a,b){return a.d<b.d?-1:(a.d>b.d?1:0);});
+
+  /* 首屏拍立得：每次刷新从有封面的节点里随机挑 4 张 */
+  var withCover=trips.filter(function(t){return t.cover;}).slice();
+  for(var i=withCover.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=withCover[i];withCover[i]=withCover[j];withCover[j]=tmp;}
+  var covers=withCover.slice(0,4);
+  document.getElementById('heroGallery').innerHTML=covers.map(function(t){
+    return '<figure class="polaroid" data-id="'+esc(t.id)+'"><span class="tape"></span>'+
+      '<img src="'+esc(t.cover)+'" alt="'+esc(t.s)+'" loading="eager">'+
+      '<figcaption>'+esc(t.s)+' · '+esc(t.d.slice(0,7))+'</figcaption></figure>';
+  }).join('');
+
+  /* 清单（全部 100 站），左侧色条按年份配色 */
+  var ch=sorted.map(function(t){
+    var cls=isForeign(t)?'foreign':'home';
+    var series=t.se[0]||t.r;
+    return '<a class="check-row '+cls+'" style="--yc:'+colorOf(t.y)+'" data-id="'+esc(t.id)+'" href="'+url(t.v[0][1])+'" target="_blank" rel="noopener noreferrer">'+
+      '<span class="check-box"></span>'+
+      '<span class="check-date">'+esc(t.d)+'</span>'+
+      '<span class="check-place">'+esc(t.s)+'<small>'+esc(t.k)+'</small></span>'+
+      '<span class="check-meta">'+esc(series)+'</span></a>';
+  }).join('');
+  var cl=document.getElementById('checklistBody');
+  cl.innerHTML=ch;
+  cl.classList.add('collapsed');
+  document.getElementById('showMore').addEventListener('click',function(){
+    var collapsed=cl.classList.toggle('collapsed');
+    this.textContent=collapsed?'剩下的也都翻开 ↓':'收起来 ↑';
+  });
+
+  /* 照片墙：先按年份，再按省份（国内）/国家（海外）分组 */
+  var years={};
+  sorted.forEach(function(t){
+    if(!t.cover)return;
+    var y=t.y;
+    if(!years[y])years[y]={};
+    var p=t.pv||'未标注';
+    if(!years[y][p])years[y][p]=[];
+    years[y][p].push(t);
+  });
+  var yearList=Object.keys(years).sort(function(a,b){return a-b;});
+  document.getElementById('yearNav').innerHTML=yearList.map(function(y){
+    var n=0;Object.keys(years[y]).forEach(function(p){n+=years[y][p].length;});
+    return '<a href="#year-'+y+'" style="--yn:'+colorOf(y)+'">'+y+' <span style="opacity:.75">'+n+'</span></a>';
+  }).join('');
+  document.getElementById('photoWall').innerHTML=yearList.map(function(y){
+    var color=colorOf(y),groups=years[y];
+    var provs=Object.keys(groups).sort(function(a,b){
+      if(a==='未标注')return 1;if(b==='未标注')return -1;
+      var da=groups[a][0].d,db=groups[b][0].d;return da<db?-1:(da>db?1:0);
+    });
+    var total=0;provs.forEach(function(p){total+=groups[p].length;});
+    var html='<div class="year-block" id="year-'+y+'" style="--yc:'+color+'">'+
+      '<div class="year-head"><span class="year-num">'+y+'</span>'+
+      '<span class="year-pill">'+total+' 站</span>'+
+      '<span class="year-sub">去过 '+provs.length+' 个地方</span></div>';
+    provs.forEach(function(p){
+      var list=groups[p].slice().sort(function(a,b){return a.d<b.d?-1:1;});
+      html+='<div class="prov-group"><div class="prov-head">'+
+        '<span class="prov-name">'+esc(p)+'</span>'+
+        '<span class="prov-count">'+list.length+' 次</span></div><div class="prov-grid">';
+      list.forEach(function(t,ti){
+        /* 用 id 字符码生成稳定的伪随机角度与上下错位：同一张照片每次刷新位置一致 */
+        var seed=0;for(var k=0;k<t.id.length;k++)seed+=t.id.charCodeAt(k)*(k+3);
+        var rot=((seed%170)-85)/10;                 /* -8.5° ~ +8.4° */
+        var ty=((Math.floor(seed/7)%30)-15);         /* -15 ~ +14 px */
+        html+='<figure class="photo-card '+ (isForeign(t)?'foreign':'home') +'" data-id="'+esc(t.id)+'"'+
+          ' style="--rot:'+rot+'deg;--ty:'+ty+'px;animation-delay:'+(ti%6*60)+'ms">'+
+          '<img src="'+esc(t.cover)+'" alt="'+esc(t.s)+'" loading="lazy">'+
+          '<figcaption class="pc-cap">'+esc(t.s)+' · '+esc(t.d.slice(0,7))+'</figcaption></figure>';
+      });
+      html+='</div></div>';
+    });
+    return html+'</div>';
+  }).join('');
+
+  /* 分册 */
+  document.getElementById('booksRow').innerHTML=books.map(function(b,i){
+    return '<button class="book" data-book="'+i+'" data-tone="'+b.tone+'" aria-pressed="'+(i===0?'true':'false')+'">'+
+      '<div class="b-no">第 '+(i+1)+' 本</div>'+
+      '<div class="b-name">'+esc(b.name)+'</div><div class="b-count">'+b.count+'</div>'+
+      '<div class="b-desc">'+esc(b.desc)+'</div></button>';
+  }).join('');
+  function renderBook(i){
+    var b=books[i],ids={};b.ids.forEach(function(id){ids[id]=1;});
+    var list=trips.filter(function(t){return ids[t.id];}).sort(function(a,b){return a.d<b.d?-1:1;});
+    var s='<div class="book-panel-head"><b>'+esc(b.name)+'</b> · '+list.length+' 个地方 / '+b.count+' 段视频 · 从最早那期翻起</div><div class="rows">';
+    list.forEach(function(t){
+      var mv=t.v[0];
+      s+='<div class="row '+ (isForeign(t)?'foreign':'home') +'">'+
+        '<span class="r-date">'+esc(t.d)+'</span><span class="r-place">'+esc(t.s)+'</span>'+
+        '<span class="r-title"><a href="'+url(mv[1])+'" target="_blank" rel="noopener noreferrer">'+esc(mv[0])+'</a></span></div>';
+    });
+    document.getElementById('bookPanel').innerHTML=s+'</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('.book'),function(el,j){el.setAttribute('aria-pressed',j===i?'true':'false');});
+  }
+  renderBook(0);
+
+  /* tooltip */
+  var tooltip=document.getElementById('tooltip'),tipId=null;
+  function showTip(ev,t){
+    var h='<b>'+esc(t.s)+'</b><div class="tp-meta">'+esc(t.d)+' · '+esc(t.r)+' · '+esc(t.k)+'</div><ul>';
+    t.v.slice(0,6).forEach(function(v){h+='<li>'+esc(v[0])+'</li>';});
+    if(t.v.length>6)h+='<li>…还有 '+(t.v.length-6)+' 段</li>';
+    h+='</ul><div class="tp-meta" style="margin-top:7px">点一下，去 B 站看那一期</div>';
+    tooltip.innerHTML=h;tooltip.classList.add('show');moveTip(ev);
+  }
+  function moveTip(ev){
+    var w=tooltip.offsetWidth||260,h=tooltip.offsetHeight||120,x=ev.clientX+16,y=ev.clientY+16;
+    if(x+w>window.innerWidth-12)x=ev.clientX-w-16;
+    if(y+h>window.innerHeight-12)y=ev.clientY-h-16;
+    tooltip.style.left=x+'px';tooltip.style.top=y+'px';
+  }
+  document.addEventListener('mouseover',function(e){
+    var el=e.target.closest('[data-id]');if(!el)return;
+    var id=el.getAttribute('data-id');if(id===tipId)return;tipId=id;
+    var t=byId(id);if(t)showTip(e,t);
+  });
+  document.addEventListener('mousemove',function(e){if(tooltip.classList.contains('show'))moveTip(e);});
+  document.addEventListener('mouseout',function(e){
+    if(e.target.closest('[data-id]')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-id]')))hideTip();
+  });
+  function hideTip(){tooltip.classList.remove('show');tipId=null;}
+
+  /* 交互 */
+  document.addEventListener('click',function(e){
+    var bk=e.target.closest('.book');if(bk){renderBook(parseInt(bk.getAttribute('data-book'),10));return;}
+    var f=e.target.closest('.filters button');if(f){
+      document.body.setAttribute('data-filter',f.getAttribute('data-f'));
+      Array.prototype.forEach.call(document.querySelectorAll('.filters button'),function(x){x.setAttribute('aria-pressed',x===f?'true':'false');});
+      /* 筛选后自动展开，避免前 8 行把筛选结果挡住 */
+      cl.classList.remove('collapsed');
+      document.getElementById('showMore').textContent='收起来 ↑';
+      return;
+    }
+  });
+
+  /* 邮箱点击复制（含 file:// 降级） */
+  var copyMail=document.getElementById('copyMail'),copied=document.getElementById('copied'),copyTimer=null;
+  function showCopied(){copied.classList.add('show');clearTimeout(copyTimer);copyTimer=setTimeout(function(){copied.classList.remove('show');},1800);}
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');showCopied();}catch(err){}
+    document.body.removeChild(ta);
+  }
+  copyMail.addEventListener('click',function(){
+    var text=copyMail.textContent.trim();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showCopied,function(){legacyCopy(text);});
+    }else{legacyCopy(text);}
+  });
+
+  /* 滚动进度 + 导航高亮 */
+  var links=Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      var p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
+      document.getElementById('progress').style.width=(p*100)+'%';
+      document.getElementById('toTop').classList.toggle('show',window.scrollY>420);
+      var y=window.scrollY+window.innerHeight*.35,cur='#checklist';
+      [['top','#checklist'],['checklist','#checklist'],['photos','#photos'],['books','#books'],['notes','#notes']].forEach(function(pair){
+        var el=document.getElementById(pair[0]);
+        if(el&&el.getBoundingClientRect().top+window.scrollY<=y)cur=pair[1];
+      });
+      links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===cur);});
+      ticking=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+
+  /* 年份导航高亮 */
+  if('IntersectionObserver' in window){
+    var yobs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var y=en.target.id.replace('year-','');
+        Array.prototype.forEach.call(document.querySelectorAll('.year-nav a'),function(a){
+          a.classList.toggle('on',a.getAttribute('href')==='#year-'+y);
+        });
+      });
+    },{rootMargin:'-20% 0px -70% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('.year-block'),function(el){yobs.observe(el);});
+  }
+
+  /* 数字滚动 */
+  if(!reduce){
+    var ms=document.querySelectorAll('#meters b');
+    var mo=new IntersectionObserver(function(entries){entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var el=en.target,target=parseInt(el.getAttribute('data-count'),10),start=performance.now(),dur=1000;
+      el.textContent='0';
+      function step(now){var k=Math.min(1,(now-start)/dur),e=1-Math.pow(1-k,3);
+        el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(step);else el.textContent=target;}
+      requestAnimationFrame(step);mo.unobserve(el);
+    });},{threshold:.5});
+    ms.forEach(function(m){mo.observe(m);});
+  }
+})();
+</script>
+</body>
+</html>
